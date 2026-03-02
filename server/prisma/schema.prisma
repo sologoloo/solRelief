@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Campaign {
+  id              String     @id @default(uuid())
+  title           String
+  description     String     @default("")
+  targetLamports  BigInt?
+  organizerPubkey String
+  campaignAddress String
+  createdAt       DateTime   @default(now())
+  donations       Donation[]
+  spends          Spend[]
+}
+
+model Donation {
+  id          String   @id @default(uuid())
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  signature   String   @unique
+  donorPubkey String
+  lamports    BigInt
+  slot        Int
+  blockTime   Int?
+  createdAt   DateTime @default(now())
+}
+
+model Spend {
+  id         String   @id @default(uuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  signature  String   @unique
+  toPubkey   String
+  lamports   BigInt
+  note       String   @default("")
+  slot       Int
+  blockTime  Int?
+  createdAt  DateTime @default(now())
+}

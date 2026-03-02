@@ -1,0 +1,9 @@
+{
+  "buildCommand": "cd server && npx prisma generate && cd ../web && npm run build",
+  "outputDirectory": "web/dist",
+  "installCommand": "cd server && npm install && cd ../web && npm install",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ]
+}
